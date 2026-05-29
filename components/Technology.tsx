@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import TiltCard from "./TiltCard";
 
 export default function Technology() {
   const technologies = [
@@ -64,25 +65,26 @@ export default function Technology() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {technologies.map((tech, index) => (
-            <motion.div
-              key={tech.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass p-8 rounded-3xl glass-hover group relative overflow-hidden"
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br ${tech.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
-              
-              <div className="w-14 h-14 rounded-2xl glass flex items-center justify-center text-2xl mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500">
-                {tech.icon}
-              </div>
-              
-              <h3 className="text-xl font-bold text-white mb-3 relative z-10">{tech.name}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed relative z-10 group-hover:text-gray-300 transition-colors">
-                {tech.desc}
-              </p>
-            </motion.div>
+            <TiltCard key={tech.name} tiltAmount={12}>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="glass p-8 rounded-3xl glass-hover group relative overflow-hidden h-full"
+              >
+                <div className={`absolute inset-0 bg-gradient-to-br ${tech.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
+                
+                <div className="w-14 h-14 rounded-2xl glass flex items-center justify-center text-2xl mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500">
+                  {tech.icon}
+                </div>
+                
+                <h3 className="text-xl font-bold text-white mb-3 relative z-10">{tech.name}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed relative z-10 group-hover:text-gray-300 transition-colors">
+                  {tech.desc}
+                </p>
+              </motion.div>
+            </TiltCard>
           ))}
         </div>
       </div>

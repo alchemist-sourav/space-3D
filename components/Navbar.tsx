@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import MagneticElement from "./MagneticElement";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,9 +15,9 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "The Suit", href: "#" },
-    { name: "Engineering", href: "#" },
-    { name: "Mission", href: "#" },
+    { name: "Features", href: "#features" },
+    { name: "About", href: "#about" },
+    { name: "Technology", href: "#technology" },
   ];
 
   return (
@@ -29,19 +30,20 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className={`flex items-center justify-between rounded-none border-b border-white/10 px-6 py-4 transition-all duration-300 ${
-          scrolled ? "bg-black/80 backdrop-blur-md" : "bg-transparent"
+        <div className={`flex items-center justify-between rounded-2xl px-6 py-4 transition-all duration-300 ${
+          scrolled ? "glass shadow-lg shadow-black/20" : "bg-transparent"
         }`}>
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
-            <span className="text-xl font-bold tracking-widest text-white uppercase group-hover:text-gray-300 transition-colors">
-              OAKLEY
-            </span>
-            <span className="text-gray-500 hidden sm:block">|</span>
-            <span className="text-sm font-medium tracking-widest text-gray-400 uppercase hidden sm:block">
-              Axiom Space
-            </span>
-          </a>
+          <MagneticElement strength={10}>
+            <a href="#" className="flex items-center gap-2 group">
+              <div className="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                S
+              </div>
+              <span className="text-xl font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors">
+                SNIB
+              </span>
+            </a>
+          </MagneticElement>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
@@ -49,18 +51,21 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-xs font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-white transition-colors relative group"
+                className="text-sm font-medium text-gray-300 hover:text-white transition-colors relative group"
               >
                 {link.name}
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full shadow-[0_0_10px_rgba(6,182,212,0.8)]"></span>
               </a>
             ))}
           </nav>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <button className="px-6 py-2 bg-white text-black text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 hover:bg-gray-300">
-              Pre-Order
-            </button>
+            <MagneticElement strength={15}>
+              <button className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-all duration-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+                Get Started
+              </button>
+            </MagneticElement>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -84,20 +89,21 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 p-6 bg-black border-b border-white/10 md:hidden flex flex-col gap-6"
+            className="absolute top-full left-6 right-6 mt-2 p-6 glass rounded-2xl md:hidden flex flex-col gap-4 shadow-xl shadow-black/50"
           >
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-lg font-bold tracking-widest uppercase text-white hover:text-gray-400 transition-colors"
+                className="text-lg font-medium text-white hover:text-cyan-400 transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
               </a>
             ))}
-            <button className="w-full py-4 bg-white text-black font-bold tracking-widest uppercase">
-              Pre-Order
+            <hr className="border-white/10 my-2" />
+            <button className="w-full py-3 rounded-xl bg-gradient-primary text-white font-semibold shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+              Get Started
             </button>
           </motion.div>
         )}

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 SNIB Space Hero
 
-## Getting Started
+SNIB Space Hero is a visually stunning, highly interactive landing page built for the next generation of spatial computing and aerospace digital experiences. 
 
-First, run the development server:
+This project demonstrates the power of modern web technologies by seamlessly blending 3D environments with premium 2D UI elements, featuring micro-interactions, magnetic buttons, and cinematic animations.
+
+## ✨ Features
+
+- **Interactive 3D Elements**: Features a 3D Astronaut model that floats in space and dynamically tracks the user's cursor using `React Three Fiber` and `Three.js`.
+- **Premium Micro-Interactions**: 
+  - **Custom Cursor**: A glowing, physics-based cursor that smoothly follows the mouse and intelligently reacts to interactive elements.
+  - **Magnetic Buttons**: Call-to-action buttons feature a magnetic pull effect when approached by the cursor.
+  - **3D Tilt Cards**: Feature and Technology cards gracefully tilt in 3D space with a dynamic glare effect on hover.
+- **Cinematic Styling**: Deep space aesthetic utilizing glassmorphism, high-contrast neon gradients (cyan/violet), and smooth scroll-reveal animations.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **3D Rendering**: [Three.js](https://threejs.org/) & [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+
+## 🚀 Getting Started
+
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` - Next.js App Router pages and global CSS.
+- `components/` - React components, including standard UI sections (`Hero.tsx`, `Features.tsx`) and interaction wrappers (`CustomCursor.tsx`, `MagneticElement.tsx`, `TiltCard.tsx`).
+- `public/models/` - 3D assets (`astronaut.glb`).

@@ -46,7 +46,7 @@ export default function About() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-[500px] w-full rounded-3xl overflow-hidden glass p-2"
+            className="relative h-[500px] w-full rounded-3xl glass p-2"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 to-cyan-500/20 mix-blend-overlay z-10 rounded-3xl" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
